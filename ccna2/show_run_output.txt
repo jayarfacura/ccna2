@@ -1,0 +1,31 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ap(config)#hostname APmadebyAi-42
+APmadebyAi-42(config)#dot11 ssid 42-CCNA-ML-Aiwifi
+APmadebyAi-42(config-ssid)#vlan 42
+APmadebyAi-42(config-ssid)#authentication open
+APmadebyAi-42(config-ssid)#authentication key-management wpa
+APmadebyAi-42(config-ssid)#wpa-psk ascii C1sc0123
+APmadebyAi-42(config-ssid)#guest-mode
+APmadebyAi-42(config-ssid)#default Int Dot11Radio 0
+ default bridge-group 1 block-unknown-source <cr> not allowed on Dot11Radio0 interface
+ default bridge-group 1 subscriber-loop-control <cr> not allowed on Dot11Radio0 interface
+%command not allowed, cannot remove bridge-group 1Cannot disable station-role
+
+Interface Dot11Radio0 set to default configuration
+APmadebyAi-42(config)#default interface gigabitEthernet 0
+%command not allowed, cannot remove bridge-group 1
+Interface GigabitEthernet0 set to default configuration
+APmadebyAi-42(config)#int dot11radio 0
+APmadebyAi-42(config-if)#no shut
+APmadebyAi-42(config-if)#channel 7
+APmadebyAi-42(config-if)#encryption mode ciphers tkip
+APmadebyAi-42(config-if)#encryption vlan 42 mode ciphers tkip
+APmadebyAi-42(config-if)#ssid 42-CCNA-ML-Aiwifi
+APmadebyAi-42(config-if)#exit
+APmadebyAi-42(config)#interface dot11radio 0.42
+APmadebyAi-42(config-subif)#encapsulation dot1q 42 native
+APmadebyAi-42(config-subif)#bridge-group 1
+APmadebyAi-42(config-subif)#exit
+APmadebyAi-42(config)#end
+APmadebyAi-42#
