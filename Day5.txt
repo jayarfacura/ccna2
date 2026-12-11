@@ -1,0 +1,251 @@
+task1: exam lab review: 10-15% of total score: :"CAiSarap"
+
+2001:fd83:2648::/48
+
+globeAyala:				GlobeAlabang		GlobeCebu
+ 64 sites					1024sites		512
+convert: 2r6				2r10			2r9
+add:     /48+6 = /54		/48+10 = 58		/48+9 = 57
+iFingerMo4:  
+2ndsiopao:
+
+iFingerMo4:  
+3rdsiopao: 0000, 0040, 0080, 00c0, 0100, 0140, 0180, 0200, 0240, 0280
+
+iFingerMo8:  
+3rdsiopao: 0000, 0080, 0100, 0180, 0200, 0280
+Implement the design:
+conf t
+ipv6 unicast-routing
+int loopback 0
+ ipv6 address 2001:fd83:2648:0000::aaaa/57
+!
+int loopback 1
+ ipv6 address 2001:fd83:2648:0080::aaaa/57
+!
+int loopback 2
+ ipv6 address 2001:fd83:2648:0100::aaaa/57
+!
+int loopback 3
+ ipv6 address 2001:fd83:2648:0180::aaaa/57
+!
+int loopback 4
+ ipv6 address 2001:fd83:2648:0200::aaaa/57
+!
+int loopback 5
+ ipv6 address 2001:fd83:2648:0280::aaaa/57
+ 
+ 
+
+Task2: design and implement: 2001:fd8d::/32 subnet to 32sites
+CAiSarap
+Convert: 2r5
+add to/: 32+5 = 37
+i8FingerMo2ndSiopao: 0000, 0800, 1000, 1800, 2000
+conf t
+ipv6 unicast-routing
+int loopback 0
+ ipv6 address 2001:fd8d:0000::/37
+!
+int loopback 1
+ ipv6 address 2001:fd8d:0800::/37
+!
+int loopback 2
+ ipv6 address 2001:fd8:3b0::/59
+!
+int loopback 3
+ ipv6 address 2001:fd8d:1800::/37
+!
+int loopback 4
+ ipv6 address 2001:fd8d:2000::/37
+!
+
+int lo 1
+ no ipv6 address 2001:fd8d:0800::/37
+ 
+
+
+Task3 = P2
+subnet 2001:fd8:3b0::/48 to 2048 offices
+Lo0 to lo 8
+2r11
+add to/: 48+11 = /59
+i2FingerMo3rdSiopao: 0000, 0020, 0040, 0060, 0080, 00a0, 00c0, 00e0
+conf t
+ipv6 unicast-routing
+int loopback 0
+ ipv6 address 2001:fd8:3b0:0000::/59
+!
+int loopback 1
+ ipv6 address 2001:fd8:3b0:0020::/59
+!
+int loopback 2
+ ipv6 address 2001:fd8:3b0:0040::/59
+!
+int loopback 3
+ ipv6 address 2001:fd8:3b0:0060::/59
+!
+int loopback 4
+ ipv6 address 2001:fd8:3b0:0080::/59
+!
+int loopback 5
+ ipv6 address 2001:fd8:3b0:00a0::/59
+!
+int loopback 6
+ ipv6 address 2001:fd8:3b0:00c0::/59
+!
+int loopback 7
+ ipv6 address 2001:fd8:3b0:00e0::/59
+!
+int loopback 8
+ ipv6 address 2001:fd8:3b0:0100::/59
+!
+
+
+
+Task3: design and implement: 2001:fd8:3304::/48 subnet to 8192 sites
+CAiSarap
+Convert: 13r5
+add to/: 48+13 = / 61
+i8FingerMo4thSiopao: 0000, 0008, 0020, 0028, 0030
+conf t
+ipv6 unicast-routing
+int loopback 0
+ ipv6 address 2001:fd8:0000::/61
+!
+int loopback 1
+ ipv6 address 2001:fd8:0008::/61
+!
+int loopback 2
+ ipv6 address 2001:fd8:0010::/61
+!
+int loopback 3
+ ipv6 address 2001:fd8:0018::/61
+!
+int loopback 4
+ ipv6 address 2001:fd8:0020::/61
+!
+
+TASK2: YOUR SALARY = YOUR Ability:
+
+
+
+!@C1
+enable/cdp/lldp in real switch: C1 C2 D1 D2 A1 A2 A3
+conf t
+cdp run
+lldp run
+int range e0/0-3, e1/0-3
+ lldp transmit
+ lldp receive
+end
+sh lldp neighbor
+
+conf t
+cdp run
+lldp run
+int range e0/0-3
+ lldp transmit
+ lldp receive
+end
+sh lldp neighbor
+
+
+TASK3: THE ULTIMATE SKILL FOR A NETWORK ENGINEER.
+Top 5 brands: PANG MAYAMAN
+1.Cisco = 75% =google,aws,azure,etc,
+        Cisco Invented the FirstEthernetSW
+        Cisco Patent Expires.
+2.Dell/ExtremeNetwork/Arista/AlliedTelesys
+3.HP procurve
+4.Juniper/Fortinet
+5.Huawei      =
+
+
+5 superheroes of switching: that cisco invented
+
+802.1q/trunking
+802.1d
+802.1w
+802.1s
+802.1x
+
+
+802.1q/trunking: taas/baba
+config t
+Int Range fa0/10-12
+ shutdown
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+
+How to trunk real world switch
+config t
+Int Range e0/1-3
+ shutdown
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+
+@C1
+config t
+Int Range e1/1-2
+ shutdown
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+@D1
+config t
+Int range e1/0, e1/3, e2/0, e2/3
+ shutdown
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+@D2
+config t
+Int range e1/0, e1/3, e2/0, e2/3
+ shutdown
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+ 
+ 
+pldt
+config t
+hostname coretaasPLDT
+Track 1 Int gi 0/1 line-protocol
+Int vlan 1
+standby 1 ip 10.42.1.6
+standby 1 preempt
+standby 1 Priority 150
+standby 1 Track 1 decrement 60
+
+globe
+config t
+hostname corebabaGLOBE
+Int vlan 1
+standby 1 ip 10.42.1.6
+standby 1 preempt
+standby 1 Priority 100
+
+
+
