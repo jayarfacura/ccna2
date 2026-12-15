@@ -35,3 +35,65 @@ do sh vlan br
 
 
 ##Inter-VLAN
+
+
+
+##OSPF
+#Configure router loopback 1st on all routers
+conf t
+int lo0
+ip add 1.1.1.1 255.255.255.255
+exit
+
+@R1
+conf t
+router ospf 1
+do sh ip int br
+network 10.0.10.1 0.0.0.0 area 0
+network 10.0.40.1 0.0.0.0 area 0
+
+@R2
+router ospf 2
+exit
+int g0/0
+ip ospf 2 area 0
+exit
+int g0/1
+ip ospf 2 area 0
+
+@R4
+router ospf 4
+exit
+int g0/0
+ip ospf 4 area 0
+exit
+int g0/1
+ip ospf 4 area 0
+
+@R3
+router ospf 3
+exit
+int g0/0
+ip ospf 3 area 0
+exit
+int g0/1
+ip ospf 3 area 0
+
+#Passive interface - Advertise network but don't send hello packets to this interface
+router ospf 3
+passive-interface g0/2
+
+#Change reference bandwidth - Do to all routers
+conf t
+router ospf 1
+auto-cost reference-bandwidth 10000
+
+#Set Gateway of last resort - Propagating the default router
+@R1
+conf t
+ip route 0.0.0.0 0.0.0.0 94.6.198.1
+router ospf 1
+default-information originate
+
+sh ip ospf nei
+sh ip ospf int
