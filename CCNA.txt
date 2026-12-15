@@ -1,0 +1,37 @@
+##Set Static IP in to router
+conf t
+int ge0/0 
+ip add 192.168.1.1. 255.255.255.0 
+no shut
+
+
+##IP Route
+ip route [Destination]  [Mask] [Next-Hop/Exit-interface]
+conf t
+ip route 10.1.1.5 255.255.255.255 e1/0 10.1.1.2
+
+
+##VLAN
+conf t
+vlan 10
+name vlan 10
+exit
+vlan 10
+name vlan 20
+exit
+int range fa0/1-2
+switchport mode access
+switch access vlan 10
+exit
+int range fa0/3-4
+switchport mode access
+switchport access vlan 20
+exit
+do sh vlan br
+
+
+##VLAN Trunking
+
+
+
+##Inter-VLAN
