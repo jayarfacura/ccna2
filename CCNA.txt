@@ -16,7 +16,7 @@ conf t
 vlan 10
 name vlan 10
 exit
-vlan 10
+vlan 20
 name vlan 20
 exit
 int range fa0/1-2
